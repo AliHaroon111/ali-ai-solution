@@ -1,0 +1,1555 @@
+/* ==========================================================================
+   Ali AI Solution — Enterprise Design System & Component Styles
+   ========================================================================== */
+
+:root {
+    --ali-blue: #1D63FF;
+    --ali-blue-hover: #154ED1;
+    --ali-blue-soft: rgba(29, 99, 255, 0.08);
+    --ali-blue-border: rgba(29, 99, 255, 0.18);
+    --ali-cyan: #06B6D4;
+    --ali-cyan-soft: rgba(6, 182, 212, 0.12);
+    --ali-dark: #0B1120;
+    --ali-dark-elevated: #111A2E;
+    --ali-tint: #F8FAFC;
+    --ali-white: #FFFFFF;
+    --ali-border: #E2E8F0;
+    --ali-ink: #0F172A;
+    --ali-slate: #475569;
+    --ali-muted: #64748B;
+    --ali-success: #059669;
+    --ali-success-soft: rgba(5, 150, 105, 0.1);
+    --ali-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+    --ali-shadow-hover: 0 20px 40px -14px rgba(15, 23, 42, 0.12);
+    --ali-radius-sm: 10px;
+    --ali-radius-md: 16px;
+    --ali-radius-lg: 22px;
+    --ali-font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --ali-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --ali-transition: 200ms ease;
+}
+
+/* Base & Isolation */
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body.ali-enterprise {
+    font-family: var(--ali-font-body);
+    color: var(--ali-slate);
+    background-color: var(--ali-white);
+    line-height: 1.65;
+    font-size: 16px;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body.ali-enterprise h1,
+body.ali-enterprise h2,
+body.ali-enterprise h3,
+body.ali-enterprise h4,
+body.ali-enterprise h5,
+body.ali-enterprise h6 {
+    font-family: var(--ali-font-display);
+    color: var(--ali-ink);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: 0;
+}
+
+body.ali-enterprise a {
+    transition: color var(--ali-transition), background-color var(--ali-transition), border-color var(--ali-transition), transform var(--ali-transition), box-shadow var(--ali-transition);
+}
+
+.ali-site-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--ali-white);
+}
+
+.ali-main-wrap {
+    flex: 1 0 auto;
+}
+
+.ali-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+}
+
+.ali-section {
+    padding: 88px 0;
+    position: relative;
+}
+
+.ali-section-tint {
+    background-color: var(--ali-tint);
+    border-top: 1px solid var(--ali-border);
+    border-bottom: 1px solid var(--ali-border);
+}
+
+.ali-section-dark {
+    background-color: var(--ali-dark);
+    color: #CBD5E1;
+}
+
+.ali-section-header {
+    max-width: 720px;
+    margin: 0 auto 52px auto;
+    text-align: center;
+}
+
+.ali-section-header.ali-align-left {
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
+}
+
+.ali-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--ali-font-display);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ali-blue);
+    background: var(--ali-blue-soft);
+    border: 1px solid var(--ali-blue-border);
+    padding: 6px 14px;
+    border-radius: 9999px;
+    margin-bottom: 16px;
+}
+
+.ali-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ali-cyan);
+    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.55);
+    animation: aliPulse 2.2s infinite;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+@keyframes aliPulse {
+    0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.55); }
+    70% { box-shadow: 0 0 0 7px rgba(6, 182, 212, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+}
+
+.ali-section-title {
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ali-ink);
+    margin: 0 0 14px 0;
+}
+
+.ali-section-lead {
+    font-size: 17px;
+    color: var(--ali-slate);
+    margin: 0;
+    line-height: 1.65;
+}
+
+/* ==========================================================================
+   Buttons & Links
+   ========================================================================== */
+.ali-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--ali-font-display);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 13px 26px;
+    border-radius: 9999px;
+    text-decoration: none !important;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    line-height: 1.2;
+    transition: all var(--ali-transition);
+    white-space: nowrap;
+}
+
+.ali-btn-primary {
+    background-color: var(--ali-blue);
+    color: var(--ali-white) !important;
+    box-shadow: 0 8px 20px -6px rgba(29, 99, 255, 0.45);
+}
+
+.ali-btn-primary:hover,
+.ali-btn-primary:focus-visible {
+    background-color: var(--ali-blue-hover);
+    color: var(--ali-white) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -6px rgba(21, 78, 209, 0.5);
+}
+
+.ali-btn-secondary {
+    background-color: var(--ali-white);
+    color: var(--ali-ink) !important;
+    border-color: var(--ali-border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.ali-btn-secondary:hover,
+.ali-btn-secondary:focus-visible {
+    border-color: var(--ali-blue);
+    color: var(--ali-blue) !important;
+    background-color: #F0F6FF;
+    transform: translateY(-2px);
+}
+
+.ali-btn-sm {
+    padding: 10px 18px;
+    font-size: 14px;
+}
+
+.ali-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--ali-font-display);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ali-blue) !important;
+    text-decoration: none !important;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.ali-inline-link:hover {
+    color: var(--ali-blue-hover) !important;
+    gap: 9px;
+}
+
+/* ==========================================================================
+   Sticky Header & Floating Royal Blue Pill Navigation
+   ========================================================================== */
+#ali-header {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--ali-border);
+    transition: box-shadow var(--ali-transition);
+}
+
+body.admin-bar #ali-header {
+    top: 32px;
+}
+
+@media (max-width: 782px) {
+    body.admin-bar #ali-header {
+        top: 46px;
+    }
+}
+
+#ali-header.is-scrolled {
+    box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.1);
+}
+
+.ali-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 78px;
+}
+
+.ali-brand-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none !important;
+    flex-shrink: 0;
+}
+
+.ali-brand-logo-img {
+    height: 46px;
+    width: auto;
+    max-width: 195px;
+    object-fit: contain;
+    display: block;
+    transition: transform var(--ali-transition);
+}
+
+.ali-brand-link:hover .ali-brand-logo-img {
+    transform: scale(1.02);
+}
+
+.ali-nav-desktop {
+    display: flex;
+    align-items: center;
+}
+
+.ali-pill-nav {
+    background: linear-gradient(135deg, #1D63FF 0%, #154ED1 100%);
+    border-radius: 9999px;
+    padding: 6px 8px;
+    box-shadow: 0 8px 24px -6px rgba(29, 99, 255, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ali-nav-list {
+    display: flex;
+    align-items: center;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 4px;
+}
+
+.ali-nav-list > li {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+.ali-nav-list > li > a {
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.94) !important;
+    font-family: var(--ali-font-display);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    padding: 9px 17px;
+    border-radius: 9999px;
+    text-decoration: none !important;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.ali-nav-list > li > a:hover,
+.ali-nav-list > li > a:focus-visible {
+    color: var(--ali-white) !important;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.ali-nav-list > li.current-menu-item > a,
+.ali-nav-list > li.current_page_item > a,
+.ali-nav-list > li > a[aria-current="page"] {
+    color: var(--ali-white) !important;
+    background: rgba(255, 255, 255, 0.24);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* Mobile Toggle Button */
+.ali-mobile-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--ali-blue);
+    color: var(--ali-white);
+    border: none;
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: 0 6px 16px -4px rgba(29, 99, 255, 0.4);
+    transition: background-color var(--ali-transition), transform var(--ali-transition);
+}
+
+.ali-mobile-toggle:hover {
+    background: var(--ali-blue-hover);
+}
+
+.ali-mobile-toggle .ali-icon-close {
+    display: none;
+}
+
+.ali-mobile-toggle[aria-expanded="true"] .ali-icon-menu {
+    display: none;
+}
+
+.ali-mobile-toggle[aria-expanded="true"] .ali-icon-close {
+    display: block;
+}
+
+/* Mobile Drawer */
+.ali-mobile-drawer {
+    display: none;
+    background: var(--ali-white);
+    border-bottom: 1px solid var(--ali-border);
+    box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.15);
+    padding: 16px 24px 24px 24px;
+}
+
+.ali-mobile-drawer.is-open {
+    display: block;
+    animation: aliSlideDown 180ms ease-out;
+}
+
+@keyframes aliSlideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ali-mobile-nav-list {
+    list-style: none !important;
+    margin: 0 0 16px 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ali-mobile-nav-list > li > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-family: var(--ali-font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ali-ink) !important;
+    text-decoration: none !important;
+    background: var(--ali-tint);
+    border: 1px solid transparent;
+}
+
+.ali-mobile-nav-list > li.current-menu-item > a,
+.ali-mobile-nav-list > li.current_page_item > a {
+    background: var(--ali-blue);
+    color: var(--ali-white) !important;
+}
+
+.ali-mobile-drawer-cta {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 991px) {
+    .ali-nav-desktop {
+        display: none;
+    }
+    .ali-mobile-toggle {
+        display: inline-flex;
+    }
+}
+
+/* ==========================================================================
+   Front Page Hero & KPI Strip
+   ========================================================================== */
+.ali-hero {
+    padding: 84px 0 72px 0;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(29, 99, 255, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.08) 0%, transparent 42%),
+        linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    border-bottom: 1px solid var(--ali-border);
+}
+
+.ali-hero-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.ali-hero-title {
+    font-size: clamp(34px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ali-ink);
+    margin: 0 0 22px 0;
+}
+
+.ali-hero-title span {
+    background: linear-gradient(135deg, var(--ali-blue) 0%, var(--ali-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.ali-hero-subtitle {
+    font-size: clamp(16.5px, 1.8vw, 19px);
+    color: var(--ali-slate);
+    max-width: 740px;
+    margin: 0 auto 36px auto;
+    line-height: 1.65;
+}
+
+.ali-hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+}
+
+/* KPI Metrics Strip Card */
+.ali-kpi-card {
+    background: var(--ali-white);
+    border: 1px solid var(--ali-border);
+    border-radius: var(--ali-radius-lg);
+    box-shadow: var(--ali-shadow);
+    padding: 28px 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.ali-kpi-item {
+    padding: 6px 20px;
+    text-align: center;
+    position: relative;
+}
+
+.ali-kpi-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 15%;
+    height: 70%;
+    width: 1px;
+    background: var(--ali-border);
+}
+
+.ali-kpi-value {
+    font-family: var(--ali-font-display);
+    font-size: clamp(26px, 2.8vw, 34px);
+    font-weight: 800;
+    color: var(--ali-blue);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+}
+
+.ali-kpi-label {
+    font-family: var(--ali-font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ali-slate);
+}
+
+/* Tech Stack Band */
+.ali-tech-band {
+    padding: 36px 0;
+    background: var(--ali-white);
+    border-bottom: 1px solid var(--ali-border);
+}
+
+.ali-tech-label {
+    text-align: center;
+    font-family: var(--ali-font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ali-muted);
+    margin: 0 0 20px 0;
+}
+
+.ali-tech-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.ali-tech-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: var(--ali-tint);
+    border: 1px solid var(--ali-border);
+    color: var(--ali-slate);
+    font-family: var(--ali-font-display);
+    font-size: 14px;
+    font-weight: 600;
+    filter: grayscale(100%);
+    opacity: 0.85;
+    transition: all var(--ali-transition);
+}
+
+.ali-tech-badge svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.ali-tech-badge:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    color: var(--ali-ink);
+    background: var(--ali-white);
+    border-color: var(--ali-blue-border);
+    box-shadow: 0 6px 16px -6px rgba(29, 99, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Cards, Grids & Badges
+   ========================================================================== */
+.ali-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.ali-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.ali-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.ali-card {
+    background: var(--ali-white);
+    border: 1px solid var(--ali-border);
+    border-radius: var(--ali-radius-md);
+    padding: 32px;
+    box-shadow: var(--ali-shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--ali-transition), box-shadow var(--ali-transition), border-color var(--ali-transition);
+    box-sizing: border-box;
+}
+
+.ali-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ali-shadow-hover);
+    border-color: rgba(29, 99, 255, 0.35);
+}
+
+.ali-icon-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: var(--ali-blue-soft);
+    color: var(--ali-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+.ali-icon-box.is-cyan {
+    background: var(--ali-cyan-soft);
+    color: #0891B2;
+}
+
+.ali-card-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ali-ink);
+    margin: 0 0 10px 0;
+}
+
+.ali-card-text {
+    font-size: 15px;
+    color: var(--ali-slate);
+    margin: 0 0 20px 0;
+    line-height: 1.65;
+}
+
+.ali-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.ali-tag {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--ali-font-display);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ali-slate);
+    background: var(--ali-tint);
+    border: 1px solid var(--ali-border);
+    padding: 4px 10px;
+    border-radius: 9999px;
+}
+
+.ali-tag-blue {
+    color: var(--ali-blue);
+    background: var(--ali-blue-soft);
+    border-color: var(--ali-blue-border);
+}
+
+.ali-tag-cyan {
+    color: #0E7490;
+    background: var(--ali-cyan-soft);
+    border-color: rgba(6, 182, 212, 0.25);
+}
+
+.ali-card-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #F1F5F9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Checkmark Deliverable List */
+.ali-check-list {
+    list-style: none !important;
+    margin: 0 0 22px 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ali-check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14.5px;
+    color: var(--ali-ink);
+    line-height: 1.45;
+}
+
+.ali-check-list li svg {
+    width: 18px;
+    height: 18px;
+    color: var(--ali-cyan);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   Featured Case Study & Portfolio Preview Frames
+   ========================================================================== */
+.ali-case-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.ali-case-preview {
+    background: var(--ali-dark);
+    padding: 20px 20px 0 20px;
+    border-bottom: 1px solid var(--ali-border);
+    position: relative;
+    overflow: hidden;
+}
+
+.ali-case-preview-frame {
+    background: #131C31;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    padding: 12px 14px 16px 14px;
+    color: #E2E8F0;
+}
+
+.ali-frame-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.ali-frame-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.ali-frame-dots span:first-child { background: #F87171; }
+.ali-frame-dots span:nth-child(2) { background: #FBBF24; }
+.ali-frame-dots span:nth-child(3) { background: #34D399; }
+
+.ali-case-body {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+}
+
+.ali-metric-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--ali-font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ali-success);
+    background: var(--ali-success-soft);
+    padding: 5px 12px;
+    border-radius: 9999px;
+    margin-bottom: 14px;
+    align-self: flex-start;
+}
+
+/* ==========================================================================
+   4-Stage Engineering Methodology
+   ========================================================================== */
+.ali-step-card {
+    background: var(--ali-white);
+    border: 1px solid var(--ali-border);
+    border-radius: var(--ali-radius-md);
+    padding: 28px 24px;
+    box-shadow: var(--ali-shadow);
+    position: relative;
+}
+
+.ali-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--ali-font-display);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ali-blue);
+    background: var(--ali-blue-soft);
+    border: 1px solid var(--ali-blue-border);
+    padding: 5px 12px;
+    border-radius: 9999px;
+    margin-bottom: 16px;
+}
+
+.ali-step-card h3 {
+    font-size: 18px;
+    margin: 0 0 10px 0;
+}
+
+.ali-step-card p {
+    font-size: 14.5px;
+    color: var(--ali-slate);
+    margin: 0;
+}
+
+/* ==========================================================================
+   Testimonials
+   ========================================================================== */
+.ali-testimonial-card {
+    background: var(--ali-white);
+    border: 1px solid var(--ali-border);
+    border-radius: var(--ali-radius-md);
+    padding: 32px;
+    box-shadow: var(--ali-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.ali-stars-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.ali-stars {
+    display: inline-flex;
+    gap: 3px;
+    color: #F59E0B;
+}
+
+.ali-verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ali-success);
+    background: var(--ali-success-soft);
+    padding: 4px 10px;
+    border-radius: 9999px;
+}
+
+.ali-quote {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ali-ink);
+    margin: 0 0 24px 0;
+}
+
+.ali-author-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 18px;
+    border-top: 1px solid #F1F5F9;
+}
+
+.ali-author-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ali-blue) 0%, var(--ali-cyan) 100%);
+    color: var(--ali-white);
+    font-family: var(--ali-font-display);
+    font-weight: 700;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ali-author-name {
+    font-family: var(--ali-font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ali-ink);
+}
+
+.ali-author-role {
+    font-size: 13.5px;
+    color: var(--ali-muted);
+}
+
+/* ==========================================================================
+   High-Contrast Conversion Banner
+   ========================================================================== */
+.ali-cta-banner {
+    background: radial-gradient(circle at 80% 20%, rgba(29, 99, 255, 0.28) 0%, transparent 55%),
+                radial-gradient(circle at 15% 85%, rgba(6, 182, 212, 0.16) 0%, transparent 45%),
+                var(--ali-dark);
+    border-radius: var(--ali-radius-lg);
+    padding: 60px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    box-shadow: 0 24px 50px -15px rgba(11, 17, 32, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ali-cta-banner h2 {
+    color: var(--ali-white) !important;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 800;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.02em;
+}
+
+.ali-cta-banner p {
+    color: #CBD5E1;
+    font-size: 16.5px;
+    margin: 0;
+    max-width: 600px;
+}
+
+/* ==========================================================================
+   Inner Page Header & Breadcrumbs
+   ========================================================================== */
+.ali-page-hero {
+    padding: 64px 0 56px 0;
+    background:
+        radial-gradient(circle at 88% 15%, rgba(29, 99, 255, 0.07) 0%, transparent 45%),
+        linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+    border-bottom: 1px solid var(--ali-border);
+}
+
+.ali-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--ali-font-display);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ali-muted);
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.ali-breadcrumb a {
+    color: var(--ali-blue) !important;
+    text-decoration: none !important;
+}
+
+.ali-breadcrumb a:hover {
+    text-decoration: underline !important;
+}
+
+.ali-page-title {
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ali-ink);
+    margin: 0 0 16px 0;
+    max-width: 820px;
+}
+
+.ali-page-lead {
+    font-size: 17.5px;
+    color: var(--ali-slate);
+    max-width: 720px;
+    margin: 0;
+    line-height: 1.65;
+}
+
+/* ==========================================================================
+   Portfolio Filter Bar & Case Study Modal
+   ========================================================================== */
+.ali-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.ali-filter-btn {
+    font-family: var(--ali-font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ali-slate);
+    background: var(--ali-white);
+    border: 1px solid var(--ali-border);
+    padding: 10px 20px;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all var(--ali-transition);
+}
+
+.ali-filter-btn:hover {
+    border-color: var(--ali-blue);
+    color: var(--ali-blue);
+}
+
+.ali-filter-btn.is-active {
+    background: var(--ali-blue);
+    border-color: var(--ali-blue);
+    color: var(--ali-white);
+    box-shadow: 0 6px 18px -6px rgba(29, 99, 255, 0.45);
+}
+
+.ali-portfolio-item.is-hidden {
+    display: none;
+}
+
+/* Accessible Modal */
+.ali-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 17, 32, 0.72);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.ali-modal-backdrop.is-open {
+    display: flex;
+    animation: aliFadeIn 180ms ease;
+}
+
+@keyframes aliFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.ali-modal-dialog {
+    background: var(--ali-white);
+    border: 1px solid var(--ali-border);
+    border-radius: var(--ali-radius-lg);
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 30px 60px -15px rgba(11, 17, 32, 0.4);
+    padding: 36px;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.ali-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--ali-border);
+    background: var(--ali-tint);
+    color: var(--ali-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--ali-transition);
+}
+
+.ali-modal-close:hover {
+    background: var(--ali-ink);
+    color: var(--ali-white);
+}
+
+.ali-modal-section {
+    margin-bottom: 20px;
+}
+
+.ali-modal-section h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ali-blue);
+    margin: 0 0 6px 0;
+}
+
+.ali-modal-section p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ali-slate);
+}
+
+.ali-modal-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    background: var(--ali-tint);
+    border: 1px solid var(--ali-border);
+    border-radius: var(--ali-radius-md);
+    padding: 16px;
+    margin: 20px 0 24px 0;
+}
+
+.ali-modal-metric-box {
+    text-align: center;
+}
+
+.ali-modal-metric-box strong {
+    display: block;
+    font-family: var(--ali-font-display);
+    font-size: 20px;
+    color: var(--ali-blue);
+}
+
+.ali-modal-metric-box span {
+    font-size: 12px;
+    color: var(--ali-muted);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   About Page Team & Engagement Comparison
+   ========================================================================== */
+.ali-engagement-card.is-featured {
+    border-color: var(--ali-blue);
+    box-shadow: 0 20px 44px -14px rgba(29, 99, 255, 0.22);
+    position: relative;
+}
+
+.ali-team-card {
+    text-align: center;
+    align-items: center;
+}
+
+.ali-team-portrait {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 20px;
+}
+
+.ali-team-role {
+    font-family: var(--ali-font-display);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ali-blue);
+    margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   Contact Page Split Layout & Interactive Form
+   ========================================================================== */
+.ali-contact-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.9fr;
+    gap: 36px;
+    align-items: start;
+}
+
+.ali-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.ali-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ali-form-group.is-full {
+    grid-column: 1 / -1;
+}
+
+.ali-form-label {
+    font-family: var(--ali-font-display);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ali-ink);
+}
+
+.ali-form-control {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: var(--ali-font-body);
+    font-size: 15px;
+    color: var(--ali-ink);
+    background: var(--ali-tint);
+    border: 1px solid var(--ali-border);
+    border-radius: 12px;
+    padding: 12px 15px;
+    transition: border-color var(--ali-transition), background-color var(--ali-transition), box-shadow var(--ali-transition);
+}
+
+.ali-form-control:focus {
+    outline: none;
+    background: var(--ali-white);
+    border-color: var(--ali-blue);
+    box-shadow: 0 0 0 4px rgba(29, 99, 255, 0.12);
+}
+
+.ali-form-control.is-invalid {
+    border-color: #DC2626;
+    background: #FEF2F2;
+}
+
+.ali-field-error {
+    font-size: 12.5px;
+    color: #DC2626;
+    font-weight: 500;
+    min-height: 16px;
+}
+
+.ali-form-success {
+    display: none;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-radius: var(--ali-radius-md);
+    padding: 32px;
+    text-align: center;
+}
+
+.ali-form-success.is-visible {
+    display: block;
+    animation: aliFadeIn 220ms ease;
+}
+
+.ali-ticket-badge {
+    display: inline-block;
+    font-family: var(--ali-font-display);
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ali-success);
+    background: var(--ali-white);
+    border: 1px solid #A7F3D0;
+    padding: 8px 18px;
+    border-radius: 9999px;
+    margin: 12px 0 18px 0;
+}
+
+.ali-office-card {
+    background: var(--ali-dark);
+    color: #CBD5E1;
+    border-radius: var(--ali-radius-md);
+    padding: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 44px -14px rgba(11, 17, 32, 0.28);
+}
+
+.ali-office-card h3 {
+    color: var(--ali-white) !important;
+    font-size: 22px;
+    margin: 0 0 10px 0;
+}
+
+.ali-office-list {
+    list-style: none !important;
+    margin: 24px 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.ali-office-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.ali-office-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(29, 99, 255, 0.16);
+    color: #60A5FA;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ali-office-meta strong {
+    display: block;
+    font-family: var(--ali-font-display);
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94A3B8;
+    margin-bottom: 2px;
+}
+
+.ali-office-meta a,
+.ali-office-meta span {
+    color: var(--ali-white) !important;
+    font-size: 15px;
+    text-decoration: none !important;
+    word-break: break-word;
+}
+
+.ali-office-meta a:hover {
+    color: var(--ali-cyan) !important;
+}
+
+.ali-sla-box {
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.28);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #E0F2FE;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   4-Column Enterprise Footer (#0B1120)
+   ========================================================================== */
+#ali-footer {
+    background-color: var(--ali-dark);
+    color: #94A3B8;
+    padding: 72px 0 28px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.ali-footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 0.9fr 1.15fr;
+    gap: 40px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ali-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none !important;
+    margin-bottom: 16px;
+}
+
+.ali-footer-brand-name {
+    font-family: var(--ali-font-display);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ali-white);
+    letter-spacing: -0.02em;
+}
+
+.ali-footer-mission {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #94A3B8;
+    margin: 0 0 22px 0;
+    max-width: 310px;
+}
+
+.ali-social-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ali-social-link {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #CBD5E1 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+}
+
+.ali-social-link:hover {
+    background: var(--ali-blue);
+    border-color: var(--ali-blue);
+    color: var(--ali-white) !important;
+    transform: translateY(-2px);
+}
+
+.ali-footer-heading {
+    font-family: var(--ali-font-display);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ali-white) !important;
+    margin: 0 0 18px 0;
+}
+
+.ali-footer-list {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.ali-footer-list li {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.5;
+}
+
+.ali-footer-list a {
+    color: #94A3B8 !important;
+    text-decoration: none !important;
+}
+
+.ali-footer-list a:hover {
+    color: var(--ali-cyan) !important;
+}
+
+.ali-footer-bottom {
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 13.5px;
+    color: #64748B;
+}
+
+.ali-footer-bottom strong {
+    color: #E2E8F0;
+}
+
+/* ==========================================================================
+   Standard WordPress Content Fallback Container
+   ========================================================================== */
+.ali-wp-content-section {
+    padding: 56px 0;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .ali-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .ali-footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 991px) {
+    .ali-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .ali-contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .ali-cta-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 28px;
+    }
+}
+
+@media (max-width: 767px) {
+    .ali-section {
+        padding: 56px 0;
+    }
+    .ali-hero {
+        padding: 56px 0 48px 0;
+    }
+    .ali-page-hero {
+        padding: 44px 0 40px 0;
+    }
+    .ali-container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+    .ali-kpi-card {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 10px;
+        padding: 22px 14px;
+    }
+    .ali-kpi-item {
+        padding: 4px 8px;
+    }
+    .ali-kpi-item::after {
+        display: none !important;
+    }
+    .ali-grid-2,
+    .ali-grid-3,
+    .ali-grid-4,
+    .ali-form-grid,
+    .ali-footer-grid,
+    .ali-modal-metrics {
+        grid-template-columns: 1fr;
+    }
+    .ali-card {
+        padding: 24px 20px;
+    }
+    .ali-modal-dialog {
+        padding: 24px 20px;
+    }
+    .ali-hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    .ali-hero-actions .ali-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
